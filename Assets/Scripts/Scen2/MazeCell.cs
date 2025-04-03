@@ -27,6 +27,20 @@ public class MazeCell : MonoBehaviour
         _unvisitedBlock.SetActive(false);
     }
 
+    public void ResetCell()
+    {
+        IsVisited = false;
+
+        // Re-enable all walls
+        _leftWall?.SetActive(true);
+        _rightWall?.SetActive(true);
+        _frontWall?.SetActive(true);
+        _backWall?.SetActive(true);
+
+        // Re-enable the unvisited block
+        _unvisitedBlock?.SetActive(true);
+    }
+
     public void ClearLeftWall()
     {
         _leftWall.SetActive(false);
@@ -66,5 +80,6 @@ public class MazeCell : MonoBehaviour
     {
         _backWall.SetActive(!_backWall.activeSelf);
     }
+
 
 }

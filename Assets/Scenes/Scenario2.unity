@@ -149,8 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mazeCellPrefab: {fileID: 609331183116009272, guid: 483e5479f9616294ea134a2915416728, type: 3}
-  _mazeWidth: 10
-  _mazeDepth: 10
+  _mazeWidth: 20
+  _mazeDepth: 20
   aiPrefab: {fileID: 1580388819070796, guid: d2d67fda15fa26342932fffde03aeb05, type: 3}
   goalPrefab: {fileID: 1844827636381818, guid: 22e82e37709fde34fb65a2fd28fbfb05, type: 3}
 --- !u!4 &852788561

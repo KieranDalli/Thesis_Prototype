@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -16,12 +16,16 @@ public class MazeGenerator : MonoBehaviour
     [SerializeField]
     private GameObject aiPrefab; 
     [SerializeField]
-    private GameObject goalPrefab; 
+    private GameObject goalPrefab;
+    private GameObject aiInstance;
+    private GameObject goalInstance;
+
 
 
     private MazeCell[,] _mazeGrid;
     private Vector3 aiStartPoint;
     private Vector3 goalPoint;
+    private bool _spawnPointsInitialized = false;
 
 
     void Start()
@@ -35,88 +39,56 @@ public class MazeGenerator : MonoBehaviour
             }
         }
         GenerateMaze(null, _mazeGrid[0, 0]);
-        StartCoroutine(ChangeMazeLayout());
-        InitializeSpawnPoints(); // Set spawn points after the maze is generated
+        InitializeSpawnPoints();
+        StartCoroutine(RegenerateMazeLayout());
+         
     }
 
 
     void InitializeSpawnPoints()
     {
-        // Get a random location for the AI start point
+        if (_spawnPointsInitialized)
+            return;
+
+        // Pick random location for AI
         int aiX = Random.Range(0, _mazeWidth);
         int aiZ = Random.Range(0, _mazeDepth);
         aiStartPoint = new Vector3(aiX, 0, aiZ);
-        GameObject aiInstance = Instantiate(aiPrefab, aiStartPoint, Quaternion.identity);
-        aiInstance.name = "AI"; // Optional: Name the instance for easier identification
 
-        // Get a random location for the Goal, ensuring it is different from the AI start point
+        aiInstance = Instantiate(aiPrefab, aiStartPoint, Quaternion.identity);
+        aiInstance.name = "AI";
+
+        // Pick random location for Goal (not the same as AI)
         int goalX, goalZ;
         do
         {
             goalX = Random.Range(0, _mazeWidth);
             goalZ = Random.Range(0, _mazeDepth);
-        } while (goalX == aiX && goalZ == aiZ); // Ensure the goal is not at the AI start position
+        } while (goalX == aiX && goalZ == aiZ);
 
         goalPoint = new Vector3(goalX, 0, goalZ);
-        GameObject goalInstance = Instantiate(goalPrefab, goalPoint, Quaternion.identity);
-        goalInstance.name = "Goal"; // Optional: Name the instance for easier identification
+
+        goalInstance = Instantiate(goalPrefab, goalPoint, Quaternion.identity);
+        goalInstance.name = "Goal";
+
+        _spawnPointsInitialized = true;
     }
 
 
-
-    IEnumerator ChangeMazeLayout()
+    IEnumerator RegenerateMazeLayout()
     {
         while (true)
         {
-            yield return new WaitForSeconds(0.3f); // Change layout every 5 seconds
-            ModifyMazeRandomly();
-        }
-    }
+            yield return new WaitForSeconds(5f);
 
-    void ModifyMazeRandomly()
-    {
-        // Randomly select a number of walls to toggle within the inner cells
-        int changes = Random.Range(1, 5); // Adjust number of changes per interval as needed
-        for (int i = 0; i < changes; i++)
-        {
-            // Ensure x and z are within the inner bounds of the maze grid
-            int x = Random.Range(1, _mazeWidth - 1);
-            int z = Random.Range(1, _mazeDepth - 1);
-            ToggleRandomWall(_mazeGrid[x, z]);
-        }
-    }
-
-
-    void ToggleRandomWall(MazeCell cell)
-    {
-        int x = (int)cell.transform.position.x;
-        int z = (int)cell.transform.position.z;
-
-        // Select a wall randomly (0: left, 1: right, 2: front, 3: back)
-        List<int> possibleWalls = new List<int>();
-        if (x > 1) possibleWalls.Add(0); // Left wall, check not first column
-        if (x < _mazeWidth - 2) possibleWalls.Add(1); // Right wall, check not last column
-        if (z > 1) possibleWalls.Add(2); // Front wall, check not first row
-        if (z < _mazeDepth - 2) possibleWalls.Add(3); // Back wall, check not last row
-
-        if (possibleWalls.Count > 0)
-        {
-            int wallToToggle = possibleWalls[Random.Range(0, possibleWalls.Count)];
-            switch (wallToToggle)
+            // Reset each cell
+            foreach (var cell in _mazeGrid)
             {
-                case 0:
-                    cell.ToggleLeftWall();
-                    break;
-                case 1:
-                    cell.ToggleRightWall();
-                    break;
-                case 2:
-                    cell.ToggleFrontWall();
-                    break;
-                case 3:
-                    cell.ToggleBackWall();
-                    break;
+                cell.ResetCell();
             }
+
+            GenerateMaze(null, _mazeGrid[0, 0]);
+            InitializeSpawnPoints(); // this will reposition AI/Goal
         }
     }
 
