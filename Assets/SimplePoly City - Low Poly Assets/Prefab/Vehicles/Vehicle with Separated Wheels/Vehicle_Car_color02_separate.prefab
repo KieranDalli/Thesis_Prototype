@@ -444,7 +444,7 @@ GameObject:
   - component: {fileID: 8660175131482723119}
   m_Layer: 0
   m_Name: Vehicle_Car_color02_separate
-  m_TagString: Untagged
+  m_TagString: Car
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -548,12 +548,12 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   kmh: 0
-  speedLimit: 25
-  distanceFromObjects: 2
+  speedLimit: 15
+  distanceFromObjects: 3
   recklessnessThreshold: 0
   despawnForFlippingOver: 1
   taxiMode: 0
-  acceleration: 10000
+  acceleration: 1000
   breaking: 100000
 --- !u!1 &2522249348899152008
 GameObject:
