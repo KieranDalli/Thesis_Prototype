@@ -149,8 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mazeCellPrefab: {fileID: 609331183116009272, guid: 483e5479f9616294ea134a2915416728, type: 3}
-  _mazeWidth: 20
-  _mazeDepth: 20
+  _mazeWidth: 15
+  _mazeDepth: 15
   aiPrefab: {fileID: 1580388819070796, guid: d2d67fda15fa26342932fffde03aeb05, type: 3}
   goalPrefab: {fileID: 1844827636381818, guid: 22e82e37709fde34fb65a2fd28fbfb05, type: 3}
 --- !u!4 &852788561
@@ -253,8 +253,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1610901868}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalRotation: {x: -0.72387993, y: 0.0004030882, z: -0.0009348946, w: -0.68992525}
+  m_LocalPosition: {x: 6.4954643, y: 20.50829, z: 8.485637}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
