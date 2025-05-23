@@ -298,7 +298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 284983345}
 --- !u!23 &22018904
@@ -618,7 +618,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1181586877}
 --- !u!23 &66536323
@@ -747,7 +747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: -1
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 997601043}
 --- !u!23 &73376535
@@ -1415,7 +1415,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 744776147}
 --- !u!23 &110018970
@@ -1623,7 +1623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 371802316}
 --- !u!23 &118040123
@@ -1985,7 +1985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 2136085833}
 --- !u!23 &126708410
@@ -4685,7 +4685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1827723051}
 --- !u!23 &303766709
@@ -5498,7 +5498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 124641605}
 --- !u!23 &367734397
@@ -5622,7 +5622,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1545415031}
 --- !u!23 &371802318
@@ -6649,7 +6649,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 2096787589}
 --- !u!23 &427272592
@@ -7567,7 +7567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 427272590}
 --- !u!23 &508449893
@@ -8710,7 +8710,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1896445557}
 --- !u!23 &560867238
@@ -9261,7 +9261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1483718338}
 --- !u!23 &632487706
@@ -10127,7 +10127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 22018902}
 --- !u!23 &720104308
@@ -10376,7 +10376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 906953356}
 --- !u!23 &728817139
@@ -10997,7 +10997,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 2105681073}
 --- !u!23 &770096450
@@ -11245,7 +11245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1378719879}
 --- !u!23 &773418555
@@ -11670,7 +11670,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 519037112}
 --- !u!23 &790623740
@@ -12620,7 +12620,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1562046219}
 --- !u!23 &865559830
@@ -12869,7 +12869,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1866453922}
 --- !u!23 &871567253
@@ -14442,7 +14442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1435949100}
 --- !u!23 &973176711
@@ -15845,7 +15845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 110018968}
 --- !u!23 &1063025032
@@ -16171,7 +16171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1186284021}
 --- !u!23 &1085272614
@@ -16561,10 +16561,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cars:
   - {fileID: 100010, guid: 12dd350c4c7e7754b807b38a22b4d078, type: 3}
-  numberOfCarsToSpawn: 10
+  numberOfCarsToSpawn: 5
   canSpawn: 1
   startingCheckpoint: {fileID: 118040121}
-  timeIntervalBetweenCarsInSeconds: 5
+  timeIntervalBetweenCarsInSeconds: 10
   distanceKeptMin: 2
   distanceKeptMax: 2
   recklessnessMin: 0
@@ -16909,7 +16909,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1761518482}
 --- !u!23 &1121142399
@@ -17074,7 +17074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 790623738}
 --- !u!23 &1123280747
@@ -17281,7 +17281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: -1
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 256115285}
 --- !u!23 &1140171483
@@ -17735,7 +17735,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1626633444}
 --- !u!23 &1170757517
@@ -17947,7 +17947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1062458946}
 --- !u!23 &1181586879
@@ -18160,7 +18160,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 367734395}
 --- !u!23 &1183430504
@@ -18362,7 +18362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 218007985}
 --- !u!23 &1186284023
@@ -19171,7 +19171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 2092054117}
 --- !u!23 &1270856971
@@ -20397,10 +20397,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cars:
   - {fileID: 100010, guid: 12dd350c4c7e7754b807b38a22b4d078, type: 3}
-  numberOfCarsToSpawn: 10
+  numberOfCarsToSpawn: 5
   canSpawn: 1
   startingCheckpoint: {fileID: 1123280745}
-  timeIntervalBetweenCarsInSeconds: 5
+  timeIntervalBetweenCarsInSeconds: 10
   distanceKeptMin: 2
   distanceKeptMax: 2
   recklessnessMin: 0
@@ -21266,7 +21266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1045013864}
 --- !u!23 &1380457355
@@ -22562,7 +22562,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 773418553}
 --- !u!23 &1442465924
@@ -22764,7 +22764,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 126708408}
 --- !u!23 &1446074852
@@ -22979,7 +22979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 973176709}
 --- !u!23 &1454731940
@@ -23386,7 +23386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 463469306}
 --- !u!23 &1477432840
@@ -23614,7 +23614,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1772290351}
 --- !u!23 &1483718340
@@ -24950,7 +24950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1380457353}
 --- !u!23 &1549920779
@@ -25704,7 +25704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1477432838}
 --- !u!23 &1610395276
@@ -25932,7 +25932,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 296729994}
 --- !u!23 &1626633446
@@ -26930,7 +26930,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 865559828}
 --- !u!23 &1678102678
@@ -27193,7 +27193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 73376533}
 --- !u!23 &1700004211
@@ -28143,7 +28143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 303766707}
 --- !u!23 &1742654950
@@ -28547,7 +28547,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 770096448}
 --- !u!23 &1761518484
@@ -30326,7 +30326,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 525151143}
 --- !u!23 &1866453924
@@ -30799,7 +30799,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 748424233}
 --- !u!23 &1896445559
@@ -31848,7 +31848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 728817137}
 --- !u!23 &1942527559
@@ -33414,7 +33414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1270856969}
 --- !u!23 &2034121476
@@ -33720,7 +33720,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1140171481}
 --- !u!23 &2046154247
@@ -35320,7 +35320,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b580432b9550eb84586838e5cb130a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedLimit: 25
+  speedLimit: 15
   nextCheckpoints:
   - {fileID: 1992001438}
 --- !u!23 &2105681075
