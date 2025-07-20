@@ -68,7 +68,8 @@ public class MazeGenerator : MonoBehaviour
 
         goalPoint = new Vector3(goalX, 0, goalZ);
 
-        goalInstance = Instantiate(goalPrefab, goalPoint, Quaternion.identity);
+        goalInstance = Instantiate(goalPrefab, goalPoint, goalPrefab.transform.rotation);
+
         goalInstance.name = "Goal";
 
         _spawnPointsInitialized = true;
