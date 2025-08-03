@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.MLAgents;
@@ -24,6 +24,7 @@ public class AgentAndObstacleSpawner : Agent
     private void Start()
     {
         StartCoroutine(SpawnObstacles());
+        StartCoroutine(RescanGrid());
     }
     public override void Initialize()
     {
@@ -33,6 +34,7 @@ public class AgentAndObstacleSpawner : Agent
     public override void OnEpisodeBegin()
     {
         ResetAgent();
+        AstarPath.active.Scan();
     }
 
     private void ResetAgent()
@@ -85,6 +87,16 @@ public class AgentAndObstacleSpawner : Agent
         }
     }
 
+    private IEnumerator RescanGrid() {
+
+        while (true) {
+           
+            Physics.SyncTransforms();
+            AstarPath.active.Scan();
+             yield return new WaitForSeconds(_spawnDelay + 0.05f);
+        }
+    }
+
     IEnumerator SpawnObstacles()
     {
         while (true)
@@ -104,6 +116,7 @@ public class AgentAndObstacleSpawner : Agent
                     GameObject spawned = Instantiate(obstacleToSpawn, spawnPosition, Quaternion.identity, _envLocation);
                     spawned.transform.localScale *= Random.Range(0.5f, 1.5f);
                     spawnedObstacles.Add(spawned);
+                    
                 }
             }
             yield return new WaitForSeconds(_spawnDelay);
