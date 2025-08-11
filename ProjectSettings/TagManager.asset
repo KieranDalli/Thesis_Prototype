@@ -9,6 +9,7 @@ TagManager:
   - Obstacle
   - Car
   - Pedestrian
+  - Agent
   layers:
   - Default
   - TransparentFX
