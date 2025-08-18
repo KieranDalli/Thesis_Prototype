@@ -153,10 +153,15 @@ public class AgentAndObstacleSpawner : Agent
             AddReward(+5f);
             EndEpisode();
         }
-        else if (other.CompareTag("Wall") || other.CompareTag("Obstacle"))
+        else if (other.CompareTag("Wall"))
         {
-            AddReward(-1f);
-            EndEpisode();
+            AddReward(-0.5f); // stronger penalty
+            EndEpisode();     // hitting walls ends run
+        }
+        else if (other.CompareTag("Obstacle"))
+        {
+            AddReward(-0.1f); // small deterrent
+                              // no episode end
         }
     }
 
