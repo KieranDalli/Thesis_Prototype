@@ -119,6 +119,93 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &310488063
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 310488065}
+  - component: {fileID: 310488064}
+  m_Layer: 0
+  m_Name: Navmesh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &310488064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310488063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78396926cbbfc4ac3b48fc5fc34a87d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  version: 1
+  data:
+    dataString: UEsDBBQAAAgIAAAIIezPuDjITAIAAAsFAAALACQAZ3JhcGgwLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQFlVMlu2zAQ/RWD56aQVBd2emtlx+nBsRE3yEUXmhxZhClS4OIt8L+XpNYoJwlv3rx5s0gfiAldATFSrRSja0kB/Zog/46+TfrgM1zwQYodu0HLeWfUFJ6EA+cVGyYdHvs0LUswipHf4sA9OXKgFSyXqlzSA6RSG+3gHHMNLqSk8dnCQR8TdGkSrs3z5p+Tu3sjIAyonjUbsWaBZQXhuKyAerc9OWk1k1pMuD4ahvdMJOdMNyaQuVahyRRX2roWHIEy7JoK5T2/AHYojJcbJm/yXINpLCl8XTDlZlOroj+yHliJ9bH2dcLcQtdeLbn+En2IQzhXsnxuq8aRr2AKRo6v+EqwNoN5DuHFZ9tWnDE/4j2H9wLEi1wpaQV1QaOsT7UaksVAqussLYAce17tdQTa6usG436D99D7JeWs3Hvk+7QGdlyGaT/6HFBuL3+d4XARulFyqDfxpuEfPgxPpwk8MaWNCzUFhXe3l1Z5KlqGmflmrEmlEhDgxnMFAnNz3ToZM17gKDYoO4o8Yf+RNMWbWHv7o5QA9/woGoW28twtSxfyvAZdbKzhTEBv2gde3JxSKUR9X8OZtGk7q3JMBmkHy+jn00LzH1OSzOJ9Tmg0h5/xA6b7+DGZRtM5ARwlEQq3x4TrE/NtbbQZj9ua6MWFu7P23zFZKVyFW6cKn1fsVsrByJnI5Y4oALGpFTrjoFwR903SJWVuQDswhomwb/SRIS7JEWjWCWWh0+XFKJz1Khmq2Ekaj2QoDX+MDHm4O+WtghODsy/eit3R/T9QSwMEFAAACAgAAAgh7F/ZlpdtAAAAeAAAAAkAJABtZXRhLmpzb24KACAAAAAAAAEAGAAAgD7V3rGdAQCAPtXesZ0BAIA+1d6xnQGrVipLLSrOzM9TslIw0TPSMzTXUVBKL0osyCgGihiCOKWZKSB2tJKFsUmykblhUlpyioFFqqmhbmJKkqGlkYmBiUVyaqKBkYFSLFB9SWVBql9ibipET0BiSUZaZl5KZl66nntRZoo7yGil2FoAUEsBAi0AFAAACAgAAAgh7M+4OMhMAgAACwUAAAsAJAAAAAAAAAAAAAAAAAAAAGdyYXBoMC5qc29uCgAgAAAAAAABABgAAIA+1d6xnQEAgD7V3rGdAQCAPtXesZ0BUEsBAi0AFAAACAgAAAgh7F/ZlpdtAAAAeAAAAAkAJAAAAAAAAAAAAAAAmQIAAG1ldGEuanNvbgoAIAAAAAAAAQAYAACAPtXesZ0BAIA+1d6xnQEAgD7V3rGdAVBLBQYAAAAAAgACALgAAABRAwAAAAA=
+    upgradeData: 
+    file_cachedStartup: {fileID: 0}
+    data_cachedStartup: 
+    cacheStartup: 0
+  showNavGraphs: 1
+  showUnwalkableNodes: 1
+  debugMode: 0
+  debugFloor: 0
+  debugRoof: 1
+  manualDebugFloorRoof: 0
+  showSearchTree: 0
+  unwalkableNodeDebugSize: 0.3
+  logPathResults: 1
+  maxNearestNodeDistance: 100
+  scanOnStartup: 1
+  fullGetNearestSearch: 0
+  prioritizeGraphs: 0
+  prioritizeGraphsLimit: 1
+  colorSettings:
+    _SolidColor: {r: 0.11764706, g: 0.4, b: 0.7882353, a: 0.9}
+    _UnwalkableNode: {r: 1, g: 0, b: 0, a: 0.5}
+    _BoundsHandles: {r: 0.29, g: 0.454, b: 0.741, a: 0.9}
+    _ConnectionLowLerp: {r: 0, g: 1, b: 0, a: 0.5}
+    _ConnectionHighLerp: {r: 1, g: 0, b: 0, a: 0.5}
+    _MeshEdgeColor: {r: 0, g: 0, b: 0, a: 0.5}
+    _AreaColors:
+    - {r: 0, g: 0, b: 0, a: 0}
+  tagNames: []
+  heuristic: 2
+  heuristicScale: 1
+  threadCount: 1
+  maxFrameTime: 10
+  batchGraphUpdates: 0
+  graphUpdateBatchingInterval: 0.2
+  euclideanEmbedding:
+    mode: 0
+    seed: 0
+    pivotPointRoot: {fileID: 0}
+    spreadOutCount: 1
+  showGraphs: 1
+--- !u!4 &310488065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 310488063}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &852788559
 GameObject:
   m_ObjectHideFlags: 0
@@ -572,3 +659,4 @@ SceneRoots:
   - {fileID: 852788561}
   - {fileID: 3132027526160720170}
   - {fileID: 1171765217}
+  - {fileID: 310488065}

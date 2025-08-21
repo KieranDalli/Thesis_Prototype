@@ -23,7 +23,7 @@ public class ObjectSpawner : MonoBehaviour
 
     [Header("Goal Placement")]
     [SerializeField] private float _goalRange = 12f;
-    [SerializeField] private float _goalHeight = 1.5f;
+    [SerializeField] private float _goalHeight = 1.0f;
 
     private readonly List<GameObject> _spawned = new List<GameObject>();
 
