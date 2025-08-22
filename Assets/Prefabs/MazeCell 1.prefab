@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5279006841587350713}
   - component: {fileID: 9170623217299836923}
   - component: {fileID: 4314636958282581701}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 2057676213852239008}
   - component: {fileID: 7327601929754846620}
   - component: {fileID: 5786471777399773233}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   m_Component:
   - component: {fileID: 258849823659451352}
   - component: {fileID: 3753648513340249260}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: BackWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1349798297338206650}
   - component: {fileID: 3352557521062747654}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RightWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -290,7 +290,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3210735577131594037}
   - component: {fileID: 609331183116009272}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MazeCell 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -345,7 +345,7 @@ GameObject:
   - component: {fileID: 1376091975786542612}
   - component: {fileID: 4553384621887951197}
   - component: {fileID: 357012621051821706}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -430,7 +430,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7856390083538202411}
   - component: {fileID: 8441570772468692398}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: LeftWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -485,7 +485,7 @@ GameObject:
   - component: {fileID: 2551573576760003235}
   - component: {fileID: 7034480319917541838}
   - component: {fileID: 4881359245796167705}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -571,7 +571,7 @@ GameObject:
   - component: {fileID: 8455710398200002877}
   - component: {fileID: 3430938740206924926}
   - component: {fileID: 612157987865432593}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -656,7 +656,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5190728230445213687}
   - component: {fileID: 8479675198836143839}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: UnvisitedBlock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -710,7 +710,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8808216619663405428}
   - component: {fileID: 1658660387348347695}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FrontWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
