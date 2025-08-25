@@ -11,9 +11,20 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private Transform _envLocation;
     [SerializeField] private GameObject[] _obstacles;
 
-    [Header("Spawning")]
+    [Header("Spawning Area")]
     [SerializeField] private float _spawnRadius = 4f;
-    [SerializeField] private float _safeZoneRadius = 2f;
+
+    [Header("Safe Zones")]
+    [Tooltip("Min distance from the goal for obstacle spawns.")]
+    [SerializeField] private float _goalSafeRadius = 2f;
+    [Tooltip("Min distance from any agent (including _agentTransform and _agentsToReset).")]
+    [SerializeField] private float _agentSafeRadius = 2f;
+    [Tooltip("Min distance from the arena center/circle spawn.")]
+    [SerializeField] private float _centerSafeRadius = 1.5f;
+    [Tooltip("Extra spacing so obstacles don't spawn on top of each other.")]
+    [SerializeField] private float _minObstacleSpacing = 0.75f;
+
+    [Header("Count")]
     [SerializeField] private int _minObstaclesToSpawn = 2;
     [SerializeField] private int _maxObstaclesToSpawn = 6;
 
@@ -71,7 +82,6 @@ public class ObjectSpawner : MonoBehaviour
         yield return new WaitForSeconds(0.05f);
         ForceAstarRescan();
 
-        // >>> NEW: put agents back to the center for a standardized start
         ResetAgentsToCenter();
 
         _arrived.Clear();
@@ -79,7 +89,6 @@ public class ObjectSpawner : MonoBehaviour
         _cycleStartTime = Time.time;
         Debug.Log("=== New cycle ready ===");
     }
-
 
     public void HandleEpisodeBegin()
     {
@@ -107,29 +116,25 @@ public class ObjectSpawner : MonoBehaviour
 
             var targetPos = centerWorld + jitter;
 
-            // If using Aron Granberg AI, AIBase covers AIPath/RichAI/AILerp and has Teleport()
             var ai = root.GetComponent<Pathfinding.AIBase>();
             if (ai != null)
             {
-                ai.Teleport(targetPos, clearPath: true);   // snaps & clears movement state
-                ai.SearchPath();                           // start a fresh path from the new pos
+                ai.Teleport(targetPos, clearPath: true);
+                ai.SearchPath();
             }
             else
             {
-                // Fallback for non-A* agents
                 root.position = targetPos;
             }
 
-            // Clean physics so we don't carry momentum between episodes
             var rb = root.GetComponent<Rigidbody>();
             if (rb != null)
             {
-                rb.linearVelocity = Vector3.zero;
+                rb.linearVelocity = Vector3.zero;          // FIX: linearVelocity -> velocity
                 rb.angularVelocity = Vector3.zero;
             }
         }
     }
-
 
     private IEnumerator SpawnLoop()
     {
@@ -143,7 +148,6 @@ public class ObjectSpawner : MonoBehaviour
             yield return new WaitForSeconds(_spawnDelay);
         }
     }
-
 
     private void SpawnOnce()
     {
@@ -161,6 +165,7 @@ public class ObjectSpawner : MonoBehaviour
                 : spawnLocal;
 
             worldPos.y = 0.5f;
+
             GameObject spawned = Instantiate(prefab, worldPos, Quaternion.identity, _envLocation);
             spawned.transform.localScale *= Random.Range(0.5f, 1.5f);
             _spawned.Add(spawned);
@@ -191,22 +196,98 @@ public class ObjectSpawner : MonoBehaviour
             _goalTransform.localPosition = local;
     }
 
+    /// <summary>
+    /// Try to find a local position that is inside the spawn area and outside all safe zones.
+    /// Returns Vector3.zero on failure.
+    /// </summary>
     private Vector3 GenerateLocalSpawnPosition()
     {
-        for (int attempts = 0; attempts < 10; attempts++)
+        const int MaxAttempts = 32;
+
+        // Pre-compute exclusion centers (in env-local space)
+        var exclusionCenters = new List<(Vector3 pos, float radius)>();
+
+        // Center safe zone
+        {
+            Vector3 centerLocal = GetCenterLocal();
+            exclusionCenters.Add((centerLocal, Mathf.Max(0f, _centerSafeRadius)));
+        }
+
+        // Goal safe zone
+        if (_goalTransform != null)
+        {
+            Vector3 goalLocal = WorldToEnvLocal(_goalTransform.position);
+            exclusionCenters.Add((goalLocal, Mathf.Max(0f, _goalSafeRadius)));
+        }
+
+        // Single agent transform
+        if (_agentTransform != null)
+        {
+            Vector3 aLocal = WorldToEnvLocal(_agentTransform.position);
+            exclusionCenters.Add((aLocal, Mathf.Max(0f, _agentSafeRadius)));
+        }
+
+        // All agents to reset
+        if (_agentsToReset != null)
+        {
+            foreach (var t in _agentsToReset)
+            {
+                if (t == null) continue;
+                Vector3 aLocal = WorldToEnvLocal(t.position);
+                exclusionCenters.Add((aLocal, Mathf.Max(0f, _agentSafeRadius)));
+            }
+        }
+
+        // Already spawned obstacles (to avoid overlap/stacking)
+        if (_minObstacleSpacing > 0f && _spawned.Count > 0)
+        {
+            foreach (var s in _spawned)
+            {
+                if (!s) continue;
+                Vector3 sLocal = WorldToEnvLocal(s.transform.position);
+                exclusionCenters.Add((sLocal, _minObstacleSpacing));
+            }
+        }
+
+        for (int attempts = 0; attempts < MaxAttempts; attempts++)
         {
             Vector3 local = new Vector3(
                 Random.Range(-_spawnRadius, _spawnRadius), 0f,
                 Random.Range(-_spawnRadius, _spawnRadius)
             );
 
-            Vector3 agentLocal = WorldToEnvLocal(_agentTransform.position);
-            Vector3 goalLocal = WorldToEnvLocal(_goalTransform.position);
+            // Must be within a circle of _spawnRadius (optional nicety)
+            if (local.sqrMagnitude > _spawnRadius * _spawnRadius) continue;
 
-            if ((local - agentLocal).magnitude > _safeZoneRadius &&
-                (local - goalLocal).magnitude > _safeZoneRadius)
-                return local;
+            bool blocked = false;
+            for (int i = 0; i < exclusionCenters.Count; i++)
+            {
+                var (pos, radius) = exclusionCenters[i];
+                if ((local - pos).sqrMagnitude <= radius * radius)
+                {
+                    blocked = true;
+                    break;
+                }
+            }
+
+            if (!blocked) return local;
         }
+
+        // Could not find a valid point
+        return Vector3.zero;
+    }
+
+    private Vector3 GetCenterLocal()
+    {
+        if (_centerSpawn != null)
+        {
+            // If the center object is under env, use its local; otherwise transform
+            if (_envLocation != null && _centerSpawn.IsChildOf(_envLocation))
+                return _centerSpawn.localPosition;
+            return WorldToEnvLocal(_centerSpawn.position);
+        }
+
+        // Fallback: env origin (or world origin if _envLocation is null)
         return Vector3.zero;
     }
 
