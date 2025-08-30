@@ -6,34 +6,56 @@ public class PedestrianAI : MonoBehaviour
     [Header("Movement")]
     public float minSpeed = 1.0f;
     public float maxSpeed = 2.0f;
+    private float arriveSqrdThreshold;
     private float speed;
+    [SerializeField] float turnSpeed = 5f;
+    [SerializeField] float arriveThreshold = 0.1f;
 
     public PedestrianWaypoint currentWaypoint;
 
+    Rigidbody rb;
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
     void Start()
     {
+        arriveSqrdThreshold = arriveThreshold * arriveThreshold;
         // Assign random speed when spawned
         speed = Random.Range(minSpeed, maxSpeed);
     }
 
-    void Update()
+    void FixedUpdate()
     {
+        
         if (currentWaypoint == null) return;
 
+        Vector3 pos = rb.position;
         Vector3 target = currentWaypoint.transform.position;
-        transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
 
-        // Rotate to face movement direction
-        Vector3 direction = target - transform.position;
-        if (direction != Vector3.zero)
-            transform.forward = Vector3.Lerp(transform.forward, direction.normalized, Time.deltaTime * 5f);
+        // Planar direction (ignore height)
+        Vector3 toTarget = new Vector3(target.x - pos.x, 0f, target.z - pos.z);
 
-        if (Vector3.Distance(transform.position, target) < 0.1f)
+        // Move with Rigidbody (keep current Y)
+        Vector3 flatTarget = new Vector3(target.x, pos.y, target.z);
+        Vector3 nextPos = Vector3.MoveTowards(pos, flatTarget, speed * Time.fixedDeltaTime);
+        rb.MovePosition(nextPos);
+
+        // Rotate toward movement direction with Rigidbody
+        if (toTarget.sqrMagnitude > 1e-6f)
+        {
+            Quaternion desiredRot = Quaternion.LookRotation(toTarget, Vector3.up);
+            Quaternion newRot = Quaternion.Slerp(rb.rotation, desiredRot, turnSpeed * Time.fixedDeltaTime);
+            rb.MoveRotation(newRot);
+        }
+
+        // Arrival check using planar distance
+        if (toTarget.sqrMagnitude <= arriveSqrdThreshold)
         {
             MoveToNextWaypoint();
         }
     }
-
     private PedestrianWaypoint previousWaypoint = null;
 
     void MoveToNextWaypoint()
