@@ -10,6 +10,8 @@ TagManager:
   - Car
   - Pedestrian
   - Agent
+  - Node
+  - Checkpoint
   layers:
   - Default
   - TransparentFX
