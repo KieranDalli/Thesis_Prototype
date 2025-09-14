@@ -2,10 +2,15 @@
 using Unity.MLAgents;
 using Unity.MLAgents.Sensors;
 using Unity.MLAgents.Actuators;
+using System.Diagnostics;
 
 [RequireComponent(typeof(Rigidbody))]
 public class CarDrive : Agent
 {
+    Stopwatch epTimer = new Stopwatch();
+    bool episodeActive = false;
+    bool ending = false;
+
     [Header("Refs")]
     public CheckpointManager checkpointManager;
 
@@ -46,11 +51,14 @@ public class CarDrive : Agent
     [Header("Collisions & logging")]
     [Tooltip("If true, end episode on obstacle (Car/Ped/Obstacle) collision. Turn OFF in eval/recovery phase.")]
     public bool terminateOnObstacleCollision = true;
-    public int maxCollisionsPerEpisode = 10;      // safety cap when not terminating immediately
-    public float collisionPenalty = -1.0f;        // base penalty per collision
-    public float collisionPenaltyScalePerCount = 0.25f; // escalates per additional collision
-    public int collisionCooldownSteps = 20;       // extra per-step penalty after a hit
+    public int maxCollisionsPerEpisode = 10;
+    public float collisionPenalty = -1.0f;
+    public float collisionPenaltyScalePerCount = 0.25f;
+    public int collisionCooldownSteps = 20;
     public float collisionCooldownPenaltyPerStep = 0.002f;
+
+    [Tooltip("Print Debug.Log lines for total/collision summaries.")]
+    public bool verboseLogging = true;
 
     // ---- internals ----
     Rigidbody rb;
@@ -65,12 +73,27 @@ public class CarDrive : Agent
     Collider[] proxBuf = new Collider[32];
     float prevMinObsDist = float.PositiveInfinity;
 
-    // collision logging
+    // collisions
     int collisionsThisEpisode = 0;
     int cooldownCounter = 0;
 
+    // timing + collision breakdown
+    double episodeStartTime = 0.0;
+    int carHits = 0;
+    int pedestrianHits = 0;
+    int otherObstacleHits = 0;
+
     Vector3 startPos;
     Quaternion startRot;
+
+    private void Start()
+    {
+        // Start once at runtime so the first quick episode isn't 0
+        epTimer.Reset();
+        epTimer.Start();
+        episodeActive = true;
+        ending = false;
+    }
 
     public override void Initialize()
     {
@@ -102,8 +125,20 @@ public class CarDrive : Agent
         prevDistToCP = nextCP ? HorizontalDistance(transform.position, nextCP.transform.position) : 0f;
 
         prevMinObsDist = float.PositiveInfinity;
+
+        // reset logging state
         collisionsThisEpisode = 0;
         cooldownCounter = 0;
+        carHits = 0;
+        pedestrianHits = 0;
+        otherObstacleHits = 0;
+
+        // start timer at episode start (high precision)
+        episodeStartTime = Time.timeAsDouble;
+
+        epTimer.Restart();
+        episodeActive = true;
+        ending = false;
 
         if (!selfRequestDecisions) RequestDecision();
     }
@@ -114,20 +149,20 @@ public class CarDrive : Agent
         Vector3 toAim = aim - transform.position; toAim.y = 0f;
 
         Vector3 dirLocal = transform.InverseTransformDirection(toAim.normalized);
-        sensor.AddObservation(dirLocal.x);                         // 1
-        sensor.AddObservation(dirLocal.z);                         // 2
+        sensor.AddObservation(dirLocal.x);
+        sensor.AddObservation(dirLocal.z);
 
         float signedAngle = Vector3.SignedAngle(transform.forward, toAim, Vector3.up);
-        sensor.AddObservation(Mathf.Clamp(signedAngle / 180f, -1f, 1f)); // 3
+        sensor.AddObservation(Mathf.Clamp(signedAngle / 180f, -1f, 1f));
 
         float distNorm = Mathf.Clamp01(toAim.magnitude / 30f);
-        sensor.AddObservation(distNorm);                           // 4
+        sensor.AddObservation(distNorm);
 
         float horizSpeed = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z).magnitude;
-        sensor.AddObservation(Mathf.Clamp(horizSpeed / Mathf.Max(0.01f, constantSpeed), 0f, 1f)); // 5
+        sensor.AddObservation(Mathf.Clamp(horizSpeed / Mathf.Max(0.01f, constantSpeed), 0f, 1f));
 
         float yawRateNorm = Mathf.Clamp(rb.angularVelocity.y / (turnSpeedDeg * Mathf.Deg2Rad), -1f, 1f);
-        sensor.AddObservation(yawRateNorm);                        // 6
+        sensor.AddObservation(yawRateNorm);
     }
 
     public override void OnActionReceived(ActionBuffers actions)
@@ -156,7 +191,9 @@ public class CarDrive : Agent
 
             AddReward(-Mathf.Abs(lastSteer) * turnPenaltyScale);
 
-            if (d > progressEps) noProg = 0; else if (++noProg >= stagnationSteps) { AddReward(-0.2f); EndNow("stagnation"); return; }
+            if (d > progressEps) noProg = 0;
+            else if (++noProg >= stagnationSteps) { AddReward(-0.2f); EndNow("stagnation"); return; }
+
             prevDistToCP = distNow;
         }
 
@@ -229,26 +266,38 @@ public class CarDrive : Agent
         if (collision.collider.CompareTag("Wall"))
         {
             AddReward(-1f);
-            EndNow("wall");
+            //EndNow("wall");
             return;
         }
 
         if (IsObstacle(collision.collider))
         {
-            HandleObstacleCollision();
+            HandleObstacleCollision(collision.collider);
         }
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Wall")) { AddReward(-1f); EndNow("wall"); return; }
-        if (IsObstacle(other)) { HandleObstacleCollision(); }
+        if (other.CompareTag("Wall")) { AddReward(-1f); return; }
+        if (IsObstacle(other)) { HandleObstacleCollision(other); }
     }
 
     // ---------- helpers ----------
-    private void HandleObstacleCollision()
+    private void HandleObstacleCollision(Collider c)
     {
         collisionsThisEpisode++;
+
+        if (c != null)
+        {
+            if (c.CompareTag("Car")) carHits++;
+            else if (c.CompareTag("Pedestrian")) pedestrianHits++;
+            else otherObstacleHits++;
+        }
+        else
+        {
+            otherObstacleHits++;
+        }
+
         Academy.Instance.StatsRecorder.Add("car/collision_events", 1);
 
         float scaled = collisionPenalty * (1f + collisionPenaltyScalePerCount * Mathf.Max(0, collisionsThisEpisode - 1));
@@ -256,17 +305,34 @@ public class CarDrive : Agent
 
         cooldownCounter = Mathf.Max(cooldownCounter, collisionCooldownSteps);
 
-        if (terminateOnObstacleCollision || collisionsThisEpisode >= maxCollisionsPerEpisode)
-            EndNow("obstacle_collision");
+        // if (terminateOnObstacleCollision || collisionsThisEpisode >= maxCollisionsPerEpisode)
+        //     EndNow("obstacle_collision");
     }
 
     private void EndNow(string reason)
     {
-        // Log per-episode collision count
+        if (ending) return; // guard against multiple calls in same frame
+        ending = true;
+
+        double totalTime = episodeActive ? epTimer.Elapsed.TotalSeconds : 0.0;
+        episodeActive = false;
+
+        Academy.Instance.StatsRecorder.Add("car/total_time_sec", (float)totalTime);
         Academy.Instance.StatsRecorder.Add("car/collisions_per_ep", collisionsThisEpisode);
+        Academy.Instance.StatsRecorder.Add("car/collisions_car", carHits);
+        Academy.Instance.StatsRecorder.Add("car/collisions_pedestrian", pedestrianHits);
+        Academy.Instance.StatsRecorder.Add("car/collisions_other", otherObstacleHits);
         Academy.Instance.StatsRecorder.Add($"car/end_by/{reason}", 1);
+
+        if (verboseLogging)
+        {
+            UnityEngine.Debug.Log($"[Car] Episode ended by '{reason}'. Total time: {totalTime:F3}s");
+            UnityEngine.Debug.Log($"[Car] Collisions — Cars: {carHits}, Pedestrians: {pedestrianHits}, Other: {otherObstacleHits} (total {collisionsThisEpisode}).");
+        }
+
         EndEpisode();
     }
+
 
     private Vector3 GetAimPoint()
     {

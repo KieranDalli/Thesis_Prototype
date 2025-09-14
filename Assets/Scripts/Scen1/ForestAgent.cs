@@ -201,7 +201,7 @@ public class ForestAgent : Agent
         AddReward(-1f / Mathf.Max(1, maxStepsForPenalty)); // tiny time penalty
 
         if (d < bestDistThisEp - 0.02f) { bestDistThisEp = d; noProgressSteps = 0; }
-        else if (++noProgressSteps > 200) { AddReward(-0.05f); EndEpisode(); return; }
+        else if (++noProgressSteps > 200) { AddReward(-0.05f); return; }
 
         prevGoalDist = d;
     }
@@ -219,7 +219,7 @@ public class ForestAgent : Agent
         if (other.collider.CompareTag("Obstacle") || other.collider.CompareTag("Wall"))
         {
             AddReward(collidePenalty);
-            EndEpisode();
+            //EndEpisode();
         }
     }
 
@@ -229,7 +229,7 @@ public class ForestAgent : Agent
         {
             AddReward(successReward);
             if (spawner != null) spawner.ReportAgentArrived(transform);
-            EndEpisode();
+            //EndEpisode();
         }
     }
 }

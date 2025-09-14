@@ -1,7 +1,11 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
 using Pathfinding;
 using UnityEngine;
+using System;
 
 public class ObjectSpawner : MonoBehaviour
 {
@@ -50,28 +54,61 @@ public class ObjectSpawner : MonoBehaviour
     [SerializeField] private Transform _centerSpawn;         // empty object at arena center
     [SerializeField] private float _spawnJitterRadius = 0.20f; // tiny offset so colliders don't overlap
 
+    // === CSV LOGGING ===
+    [Header("CSV Logging")]
+    [SerializeField] private bool _enableCsvLogging = true;
+    [Tooltip("File name only; saved under Application.persistentDataPath.")]
+    [SerializeField] private string _csvFileName = "agent_times.csv";
+    [Tooltip("Append to file if it exists (recommended).")]
+    [SerializeField] private bool _appendToExistingFile = true;
+
+    private string _csvPath;
+    private int _cycleIndex = 1; // Start at 1 for readability
 
     private void Start()
     {
+        if (_enableCsvLogging)
+        {
+            _csvPath = System.IO.Path.Combine(Application.persistentDataPath, _csvFileName);
+            EnsureCsvHeader();
+            Debug.Log($"[ObjectSpawner] CSV path: {_csvPath}");
+        }
+
         StartCoroutine(StartNewCycleRoutine());
         if (_autoSpawn) StartCoroutine(SpawnLoop());
     }
+    private Transform GetCanonicalAgentRoot(Transform t)
+    {
+        if (t == null) return null;
+        if (_agentsToReset == null || _agentsToReset.Length == 0) return t;
 
-    // Called by GoalTrigger
+        // If 't' is one of the agent roots, great; otherwise find the root it belongs to.
+        foreach (var root in _agentsToReset)
+        {
+            if (root == null) continue;
+            if (t == root || t.IsChildOf(root)) return root;
+        }
+        return t; // fallback
+    }
+
+
     public void ReportAgentArrived(Transform agentRoot)
     {
-        if (agentRoot == null || _arrived.Contains(agentRoot)) return;
+        var canonical = GetCanonicalAgentRoot(agentRoot);
+        if (canonical == null || _arrived.Contains(canonical)) return;
 
-        _arrived.Add(agentRoot);
+        _arrived.Add(canonical);
         float t = Time.time - _cycleStartTime;
-        _times[agentRoot] = t;
-        Debug.Log($"Agent '{agentRoot.name}' reached goal in {t:0.000}s");
+        _times[canonical] = t;
+        Debug.Log($"Agent '{canonical.name}' reached goal in {t:0.000}s");
 
         if (_arrived.Count >= Mathf.Max(1, _requiredAgents))
         {
+            LogCycleResultsIfReady();            // log BEFORE starting the next cycle
             StartCoroutine(StartNewCycleRoutine());
         }
     }
+
 
     private IEnumerator StartNewCycleRoutine()
     {
@@ -110,12 +147,14 @@ public class ObjectSpawner : MonoBehaviour
             var root = _agentsToReset[i];
             if (root == null) continue;
 
-            // tiny radial jitter to avoid overlap/physics explosion
-            var jitter = (i == 0) ? Vector3.zero :
-                new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f)).normalized * _spawnJitterRadius;
+            // jitter
+            var jitter = (i == 0)
+                ? Vector3.zero
+                : new Vector3(UnityEngine.Random.Range(-1f, 1f), 0f, UnityEngine.Random.Range(-1f, 1f)).normalized * _spawnJitterRadius;
 
             var targetPos = centerWorld + jitter;
 
+            // 1) A* agents
             var ai = root.GetComponent<Pathfinding.AIBase>();
             if (ai != null)
             {
@@ -124,16 +163,47 @@ public class ObjectSpawner : MonoBehaviour
             }
             else
             {
-                root.position = targetPos;
+                // 2) CharacterController-based agents
+                var cc = root.GetComponent<CharacterController>();
+                if (cc != null)
+                {
+                    bool wasEnabled = cc.enabled;
+                    if (wasEnabled) cc.enabled = false;
+                    root.position = targetPos;
+                    if (wasEnabled) cc.enabled = true;
+                }
+                else
+                {
+                    // 3) Rigidbody-based agents
+                    var rb = root.GetComponent<Rigidbody>();
+                    if (rb != null)
+                    {
+                        bool wasKinematic = rb.isKinematic;
+                        rb.isKinematic = true;
+                        rb.position = targetPos;
+                        rb.linearVelocity = Vector3.zero;
+                        rb.angularVelocity = Vector3.zero;
+                        rb.isKinematic = wasKinematic;
+                    }
+                    else
+                    {
+                        // 4) Plain transform
+                        root.position = targetPos;
+                    }
+                }
             }
 
-            var rb = root.GetComponent<Rigidbody>();
-            if (rb != null)
+            // Optional: face the goal
+            if (_goalTransform != null)
             {
-                rb.linearVelocity = Vector3.zero;          // FIX: linearVelocity -> velocity
-                rb.angularVelocity = Vector3.zero;
+                Vector3 toGoal = _goalTransform.position - root.position; toGoal.y = 0f;
+                if (toGoal.sqrMagnitude > 1e-4f)
+                    root.rotation = Quaternion.LookRotation(toGoal.normalized, Vector3.up);
+                else
+                    root.rotation = Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f);
             }
         }
+        Physics.SyncTransforms();
     }
 
     private IEnumerator SpawnLoop()
@@ -151,12 +221,12 @@ public class ObjectSpawner : MonoBehaviour
 
     private void SpawnOnce()
     {
-        int count = Random.Range(_minObstaclesToSpawn, _maxObstaclesToSpawn + 1);
+        int count = UnityEngine.Random.Range(_minObstaclesToSpawn, _maxObstaclesToSpawn + 1);
         for (int i = 0; i < count; i++)
         {
             if (_obstacles == null || _obstacles.Length == 0) break;
 
-            GameObject prefab = _obstacles[Random.Range(0, _obstacles.Length)];
+            GameObject prefab = _obstacles[UnityEngine.Random.Range(0, _obstacles.Length)];
             Vector3 spawnLocal = GenerateLocalSpawnPosition();
             if (spawnLocal == Vector3.zero) continue;
 
@@ -167,7 +237,7 @@ public class ObjectSpawner : MonoBehaviour
             worldPos.y = 0.5f;
 
             GameObject spawned = Instantiate(prefab, worldPos, Quaternion.identity, _envLocation);
-            spawned.transform.localScale *= Random.Range(0.5f, 1.5f);
+            spawned.transform.localScale *= UnityEngine.Random.Range(0.5f, 1.5f);
             _spawned.Add(spawned);
         }
     }
@@ -183,9 +253,9 @@ public class ObjectSpawner : MonoBehaviour
         if (_goalTransform == null) return;
 
         Vector3 local = new Vector3(
-            Random.Range(-_goalRange, _goalRange),
+            UnityEngine.Random.Range(-_goalRange, _goalRange),
             _goalHeight,
-            Random.Range(-_goalRange, _goalRange)
+            UnityEngine.Random.Range(-_goalRange, _goalRange)
         );
 
         if (_envLocation != null && _goalTransform.IsChildOf(_envLocation))
@@ -252,8 +322,8 @@ public class ObjectSpawner : MonoBehaviour
         for (int attempts = 0; attempts < MaxAttempts; attempts++)
         {
             Vector3 local = new Vector3(
-                Random.Range(-_spawnRadius, _spawnRadius), 0f,
-                Random.Range(-_spawnRadius, _spawnRadius)
+                UnityEngine.Random.Range(-_spawnRadius, _spawnRadius), 0f,
+                UnityEngine.Random.Range(-_spawnRadius, _spawnRadius)
             );
 
             // Must be within a circle of _spawnRadius (optional nicety)
@@ -281,7 +351,6 @@ public class ObjectSpawner : MonoBehaviour
     {
         if (_centerSpawn != null)
         {
-            // If the center object is under env, use its local; otherwise transform
             if (_envLocation != null && _centerSpawn.IsChildOf(_envLocation))
                 return _centerSpawn.localPosition;
             return WorldToEnvLocal(_centerSpawn.position);
@@ -300,5 +369,114 @@ public class ObjectSpawner : MonoBehaviour
     {
         foreach (var obj in _spawned) if (obj) Destroy(obj);
         _spawned.Clear();
+    }
+
+    // =======================
+    // ===== CSV HELPERS =====
+    // =======================
+
+    private void EnsureCsvHeader()
+    {
+        try
+        {
+            if (_appendToExistingFile && File.Exists(_csvPath)) return;
+
+            var sb = new StringBuilder();
+            sb.Append("Cycle"); // first column
+
+            if (_agentsToReset != null && _agentsToReset.Length > 0)
+            {
+                foreach (var t in _agentsToReset)
+                {
+                    string name = (t != null ? t.name : "Agent").Replace("\"", "\"\"");
+                    sb.Append($",Time_{name}_s");
+                }
+            }
+            else
+            {
+                // Fallback if no agents specified
+                sb.Append(",Time_Agent1_s,Time_Agent2_s");
+            }
+
+            sb.AppendLine();
+            File.WriteAllText(_csvPath, sb.ToString());
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[ObjectSpawner] Failed to write CSV header: {e.Message}");
+        }
+    }
+
+    private void LogCycleResultsIfReady()
+    {
+        if (!_enableCsvLogging) return;
+
+        // Only log when both (or _requiredAgents) have arrived
+        if (_arrived.Count < Mathf.Max(1, _requiredAgents)) return;
+
+        try
+        {
+            Vector3 goalPos = _goalTransform ? _goalTransform.position : Vector3.zero;
+
+            var sb = new StringBuilder();
+
+            // Cycle number
+            sb.Append(_cycleIndex.ToString(CultureInfo.InvariantCulture));
+            sb.Append(',');
+
+            // ISO time (UTC)
+            sb.Append(DateTime.UtcNow.ToString("o"));
+            sb.Append(',');
+
+            // Goal position
+            sb.Append(goalPos.x.ToString(CultureInfo.InvariantCulture)).Append(',');
+            sb.Append(goalPos.y.ToString(CultureInfo.InvariantCulture)).Append(',');
+            sb.Append(goalPos.z.ToString(CultureInfo.InvariantCulture));
+
+            // Per-agent times in column order matching header
+            if (_agentsToReset != null && _agentsToReset.Length > 0)
+            {
+                foreach (var t in _agentsToReset)
+                {
+                    sb.Append(',');
+                    if (t != null && _times.TryGetValue(t, out float timeSec))
+                    {
+                        sb.Append(timeSec.ToString("0.###", CultureInfo.InvariantCulture));
+                    }
+                    else
+                    {
+                        // blank if this agent wasn't part of the required arrivals
+                        // (keeps columns aligned)
+                        sb.Append("");
+                    }
+                }
+            }
+            else
+            {
+                // Fallback: write first two entries we have (or blanks)
+                float[] vals = new float[2];
+                int idx = 0;
+                foreach (var kv in _times)
+                {
+                    if (idx >= 2) break;
+                    vals[idx++] = kv.Value;
+                }
+                for (int i = 0; i < 2; i++)
+                {
+                    sb.Append(',');
+                    if (i < idx) sb.Append(vals[i].ToString("0.###", CultureInfo.InvariantCulture));
+                }
+            }
+
+            sb.AppendLine();
+            File.AppendAllText(_csvPath, sb.ToString());
+            Debug.Log($"[ObjectSpawner] Logged cycle {_cycleIndex} to CSV");
+
+            _cycleIndex++; // next cycle
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[ObjectSpawner] Failed to append CSV row: {e.Message}");
+        }
     }
 }
